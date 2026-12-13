@@ -496,10 +496,25 @@ def yaml_str(s):
     return '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"'
 
 
+EMAIL_MASK = '[email removed]'
+EMAIL_RE = re.compile(
+    r'(?:[A-Za-z0-9._%+\-]|\\[_.*\-])+@(?:[A-Za-z0-9\-]+\.)+[A-Za-z]{2,}'
+    r'|(?<![A-Za-z0-9._\-])(?!(?:but|check|have|name|the|to)\b)[A-Za-z0-9._\-]+'
+    r' ?(?:@(?:at@@)?|[\[(]at[\])]) ?[A-Za-z0-9\-]+'
+    r' ?(?:\.{1,3}|[\[(]dot[\])]|d[o0]t) ?(?:com|net|org|edu)\b'
+    r'|\bsplork at slothmud\.org\b'
+    r'|\bbreeze @ slothmud (?=\[\(DOT\b)',
+    re.IGNORECASE)
+
+
+def mask_emails(text):
+    return EMAIL_RE.sub(EMAIL_MASK, text)
+
+
 def write(path, body):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w', encoding='utf-8') as f:
-        f.write(body)
+        f.write(mask_emails(body))
 
 
 def has_column(cur, table, column):
