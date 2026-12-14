@@ -1,3 +1,6 @@
+# Menus, params, markup and language settings come from slothmud-theme
+_merge = "deep"
+
 baseURL = "https://forum.slothmud.net/"    # Update per site (e.g. https://forum.slothmud.net/)
 title = "SlothMUD"                       # Site title
 languageCode = "en-us"
@@ -11,3 +14,7 @@ unsafe = true
 [build]
   [build.cleanDestinationDir]
     enable = true
+
+# No JSON: the search index for the whole forum would be about 20 MB
+[outputs]
+  home = ["HTML", "RSS"]
